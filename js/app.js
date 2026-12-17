@@ -34,12 +34,6 @@
     return y && m && d ? `${d}/${m}/${y}` : iso;
   }
 
-  function todayIso() {
-    const t = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-    return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
-  }
-
   function toast(message, isError = false) {
     const el = $('#toast');
     el.textContent = message;
@@ -95,7 +89,7 @@
       dateOfJoining: formatDate(d.dateOfJoining),
       compExamDate: formatDate(d.compExamDate),
       drcMeetingDate: formatDate(d.drcMeetingDate),
-      signatureDate: formatDate(d.signatureDate),
+      signatureDate: formatDate(d.drcMeetingDate), // scholar signs on the DRC meeting date
       email,
     };
   }
@@ -153,8 +147,6 @@
     if (stored && stored.fields) {
       writeForm(stored.fields);
       setSignature(stored.signature || '', false);
-    } else {
-      form.elements.signatureDate.value = todayIso();
     }
   }
 
@@ -336,7 +328,6 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch (_) { /* ignore */ }
     form.reset();
     sigFile.value = '';
-    form.elements.signatureDate.value = todayIso();
     $$('.invalid', form).forEach((el) => el.classList.remove('invalid'));
     setSignature('');
     toast('Form cleared.');
