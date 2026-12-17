@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="theme-color" content="#0a6cb4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ph.D. Research Progress Assessment – DRC Form Generator</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">DRC</span>
+      <div>
+        <h1>Ph.D. Assessment Form Generator</h1>
+        <p>Fill in the details · check the live preview · download the PDF</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="btnReset">Clear form</button>
+      <button type="button" class="btn btn-ghost" id="btnPreviewToggle">Show preview</button>
+      <button type="button" class="btn btn-primary" id="btnDownload">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ FORM PANEL ============ -->
+    <section class="form-panel" aria-label="Form inputs">
+      <form id="drcForm" novalidate autocomplete="on">
+
+        <!-- Scholar details -->
+        <fieldset class="card">
+          <legend><span class="step">1</span> Scholar Details</legend>
+          <p class="hint">Used on both pages (Form 5 and Form 6).</p>
+
+          <div class="grid">
+            <label class="field span-2">
+              <span>Name of the Scholar <em>*</em></span>
+              <input type="text" name="scholarName" required placeholder="e.g. Rahul Sharma" />
+            </label>
+            <label class="field">
+              <span>Roll No. <em>*</em></span>
+              <input type="text" name="rollNo" required placeholder="e.g. 24CSE1001" />
+            </label>
+            <label class="field">
+              <span>Date of Joining</span>
+              <input type="date" name="dateOfJoining" />
+            </label>
+            <label class="field">
+              <span>Department</span>
+              <input type="text" name="department" value="Computer Science and Engineering" />
+            </label>
+            <label class="field">
+              <span>Assessment Session</span>
+              <input type="text" name="assessmentSession" value="July-Dec 2026" />
+            </label>
+            <label class="field">
+              <span>Name of Research Guide(s)</span>
+              <input type="text" name="guideName" value="Dr. Damodar Reddy Edla" />
+            </label>
+            <div class="field">
+              <span>Co-Guide</span>
+              <label class="switch">
+                <input type="checkbox" name="hasCoGuide" id="hasCoGuide" />
+                <span class="switch-track"></span>
+                <span class="switch-label">I have a co-guide</span>
+              </label>
+            </div>
+            <label class="field span-2" id="coGuideField" hidden>
+              <span>Name of Co-Guide</span>
+              <input type="text" name="coGuideName" placeholder="e.g. Dr. A. B. Co-Guide" />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select name="category">
+                <option value="">— Select —</option>
+                <option value="FT">FT – Full Time</option>
+                <option value="PT">PT – Part Time</option>
+                <option value="SP">SP – Sponsored</option>
+                <option value="SF">SF – Self Financed</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Comprehensive Examination Date</span>
+              <input type="date" name="compExamDate" />
+            </label>
+            <label class="field span-2">
+              <span>Research Area</span>
+              <input type="text" name="researchArea" placeholder="e.g. Deep Learning for Medical Imaging" />
+            </label>
+            <label class="field">
+              <span>Phone No.</span>
+              <input type="tel" name="phone" inputmode="tel" placeholder="10-digit mobile number" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <div class="input-addon">
+                <input type="text" name="emailUser" placeholder="username" />
+                <span class="addon">@nitgoa.ac.in</span>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Signature -->
+        <fieldset class="card">
+          <legend><span class="step">2</span> Scholar Signature</legend>
+          <p class="hint">Optional. Upload an image of your signature (PNG with a transparent background works best), or leave it empty and sign the printout by hand.</p>
+          <div class="grid">
+            <div class="field span-2">
+              <span>Signature image</span>
+              <div class="sig-upload">
+                <label class="btn btn-ghost btn-file">
+                  Choose image…
+                  <input type="file" id="signatureFile" accept="image/png,image/jpeg,image/webp" />
+                </label>
+                <div class="sig-thumb" id="sigThumb"><span>No signature</span></div>
+                <button type="button" class="btn btn-link" id="btnClearSig" hidden>Remove</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>Signature date</span>
+              <input type="date" name="signatureDate" />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Coursework -->
+        <fieldset class="card">
+          <legend><span class="step">3</span> Course Work Details <small>(Form 6)</small></legend>
+          <div class="course-table" role="table" aria-label="Course work">
+            <div class="course-row course-head" role="row">
+              <span>#</span><span>Course Code</span><span>Course Name</span><span>Credits</span><span>Grade</span>
+            </div>
+            <div class="course-row" role="row">
+              <span>1</span>
+              <label class="cc cc-code" data-label="Course Code"><input type="text" name="c1_code" placeholder="Code" aria-label="Course 1 Course Code" /></label>
+              <label class="cc cc-name" data-label="Course Name"><input type="text" name="c1_name" placeholder="Course name" aria-label="Course 1 Course Name" /></label>
+              <label class="cc cc-credits" data-label="Credits"><input type="text" name="c1_credits" value="3" aria-label="Course 1 Credits" /></label>
+              <label class="cc cc-grade" data-label="Grade"><input type="text" name="c1_grade" placeholder="Grade" aria-label="Course 1 Grade" /></label>
+            </div>
+            <div class="course-row" role="row">
+              <span>2</span>
+              <label class="cc cc-code" data-label="Course Code"><input type="text" name="c2_code" placeholder="Code" aria-label="Course 2 Course Code" /></label>
+              <label class="cc cc-name" data-label="Course Name"><input type="text" name="c2_name" placeholder="Course name" aria-label="Course 2 Course Name" /></label>
+              <label class="cc cc-credits" data-label="Credits"><input type="text" name="c2_credits" value="3" aria-label="Course 2 Credits" /></label>
+              <label class="cc cc-grade" data-label="Grade"><input type="text" name="c2_grade" placeholder="Grade" aria-label="Course 2 Grade" /></label>
+            </div>
+            <div class="course-row" role="row">
+              <span>3</span>
+              <label class="cc cc-code" data-label="Course Code"><input type="text" name="c3_code" placeholder="Code" aria-label="Course 3 Course Code" /></label>
+              <label class="cc cc-name" data-label="Course Name"><input type="text" name="c3_name" placeholder="Course name" aria-label="Course 3 Course Name" /></label>
+              <label class="cc cc-credits" data-label="Credits"><input type="text" name="c3_credits" value="3" aria-label="Course 3 Credits" /></label>
+              <label class="cc cc-grade" data-label="Grade"><input type="text" name="c3_grade" placeholder="Grade" aria-label="Course 3 Grade" /></label>
+            </div>
+            <div class="course-row" role="row">
+              <span>4</span>
+              <label class="cc cc-code" data-label="Course Code"><input type="text" name="c4_code" placeholder="Code" aria-label="Course 4 Course Code" /></label>
+              <label class="cc cc-name" data-label="Course Name"><input type="text" name="c4_name" placeholder="Course name" aria-label="Course 4 Course Name" /></label>
+              <label class="cc cc-credits" data-label="Credits"><input type="text" name="c4_credits" value="3" aria-label="Course 4 Credits" /></label>
+              <label class="cc cc-grade" data-label="Grade"><input type="text" name="c4_grade" placeholder="Grade" aria-label="Course 4 Grade" /></label>
+            </div>
+            <div class="course-row" role="row">
+              <span>5</span>
+              <label class="cc cc-code" data-label="Course Code"><input type="text" name="c5_code" value="MLC800" aria-label="Course 5 Course Code" /></label>
+              <label class="cc cc-name" data-label="Course Name"><input type="text" name="c5_name" value="Research Methodology" aria-label="Course 5 Course Name" /></label>
+              <label class="cc cc-credits" data-label="Credits"><input type="text" name="c5_credits" value="3" aria-label="Course 5 Credits" /></label>
+              <label class="cc cc-grade" data-label="Grade"><input type="text" name="c5_grade" value="SA" aria-label="Course 5 Grade" /></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Publications -->
+        <fieldset class="card">
+          <legend><span class="step">4</span> Publications <small>(Form 6, if any)</small></legend>
+          <div class="grid">
+            <label class="field">
+              <span>No. of Conferences</span>
+              <input type="text" name="pubConferences" placeholder="e.g. 2" />
+            </label>
+            <label class="field">
+              <span>No. of Journals <small>(SCI/Non-SCI/SSCI/UGC Care…)</small></span>
+              <input type="text" name="pubJournals" placeholder="e.g. 1 (SCI)" />
+            </label>
+            <label class="field">
+              <span>No. of Patents</span>
+              <input type="text" name="pubPatents" placeholder="e.g. 0" />
+            </label>
+            <label class="field">
+              <span>No. of Book Chapter(s)</span>
+              <input type="text" name="pubBookChapters" placeholder="e.g. 0" />
+            </label>
+            <label class="field span-2">
+              <span>No. of Books / Other Achievements</span>
+              <input type="text" name="pubBooks" placeholder="e.g. 0" />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- DRC -->
+        <fieldset class="card">
+          <legend><span class="step">5</span> DRC Details</legend>
+          <p class="hint">Fill in what you already know. Anything left blank stays blank on the PDF, so it can be written in by hand.</p>
+          <div class="grid">
+            <label class="field">
+              <span>Date of DRC meeting</span>
+              <input type="date" name="drcMeetingDate" />
+            </label>
+            <div class="field">
+              <span>Decision of DRC</span>
+              <div class="segmented" role="radiogroup">
+                <label><input type="radio" name="decision" value="" checked /><span>Leave blank</span></label>
+                <label><input type="radio" name="decision" value="satisfactory" /><span>Satisfactory</span></label>
+                <label><input type="radio" name="decision" value="not-satisfactory" /><span>Not satisfactory</span></label>
+              </div>
+            </div>
+            <label class="field">
+              <span>(1) HoD – Chairperson</span>
+              <input type="text" name="drcChair" value="Dr. Keshavamurthy B. N." />
+            </label>
+            <label class="field">
+              <span>(2) Internal Expert – Member</span>
+              <input type="text" name="drcInternal" placeholder="Name of internal expert" />
+            </label>
+            <label class="field">
+              <span>(3) External Expert – Member</span>
+              <input type="text" name="drcExternal" placeholder="Name of external expert" />
+            </label>
+            <label class="field">
+              <span>(4) Supervisor – Member</span>
+              <input type="text" name="drcSupervisor" value="Dr. Damodar Reddy Edla" />
+            </label>
+            <label class="field span-2" id="drcCoField" hidden>
+              <span>(5) Co-Supervisor – Member <small>(filled from the co-guide name; you can edit it)</small></span>
+              <input type="text" name="drcCoSupervisor" placeholder="Name of co-guide" />
+            </label>
+            <label class="field span-2">
+              <span>Remarks by DRC <small>(Form 6, if any)</small></span>
+              <textarea name="drcRemarks" rows="3" placeholder="Usually left blank for the DRC to write"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="saved-note" id="savedNote">Your entries are saved in this browser automatically.</p>
+      </form>
+    </section>
+
+    <!-- ============ PREVIEW PANEL ============ -->
+    <section class="preview-panel" id="previewPanel" aria-label="PDF preview">
+      <div class="preview-head">
+        <button type="button" class="btn btn-link only-mobile" id="btnPreviewClose">‹ Back to form</button>
+        <span class="preview-title">Live preview · A4</span>
+        <div class="zoom" role="group" aria-label="Preview zoom">
+          <button type="button" class="zoom-btn" id="zoomOut" aria-label="Zoom out">−</button>
+          <button type="button" class="zoom-btn zoom-val" id="zoomFit" title="Fit to width">100%</button>
+          <button type="button" class="zoom-btn" id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <div class="preview-scroll" id="previewScroll">
+        <div class="pages" id="pages">
+
+          <!-- ================= PAGE 1 : FORM 5 ================= -->
+          <div class="page-frame">
+            <article class="page" id="page1">
+              <div class="letterhead"><img class="letterhead-img" alt="National Institute of Technology Goa" /></div>
+
+              <div class="page-body">
+                <h2 class="doc-title">5. Ph.D. Research Progress Assessment Report</h2>
+                <p class="doc-sub">[Ph.D. Scholar → Guide → DRC → DRPC → . . . → Dean (Academics)]</p>
+
+                <table class="frame">
+                  <!-- Row 1: Scholar -->
+                  <tr><td class="r-scholar">
+                    <p class="sec-head">[<i>To be filled-in by the Ph.D. Scholar</i>]</p>
+                    <div class="line two">
+                      <span><b>Name of the Scholar:</b> <span class="val" data-bind="scholarName"></span></span>
+                      <span><b>Roll No.:</b> <span class="val" data-bind="rollNo"></span></span>
+                    </div>
+                    <div class="line two">
+                      <span><b>Department:</b> <span class="val" data-bind="department"></span></span>
+                      <span><b>Date of Joining:</b> <span class="val" data-bind="dateOfJoining"></span></span>
+                    </div>
+                    <div class="line two">
+                      <span><b>Name of Research Guide(s):</b> <span class="val" data-bind="guideName"></span></span>
+                      <span><b>Category:</b> <span class="val cat" data-bind="category"></span> <b>(FT/PT/SP/SF)</b></span>
+                    </div>
+                    <div class="line two">
+                      <span><b>Comprehensive Examination Date:</b> <span class="val" data-bind="compExamDate"></span></span>
+                      <span><b>Assessment Session:</b> <span class="val" data-bind="assessmentSession"></span></span>
+                    </div>
+                    <div class="line">
+                      <span><b>Research Area:</b> <span class="val" data-bind="researchArea"></span></span>
+                    </div>
+                    <div class="line two">
+                      <span><b>Phone No.:</b> <span class="val" data-bind="phone"></span></span>
+                      <span><b>Email:</b> <span class="val" data-bind="email"></span></span>
+                    </div>
+                    <div class="line sig-line">
+                      <b>Signature of the Scholar, with Date:</b>
+                      <img class="sig-img" data-sig alt="" />
+                      <span class="val" data-bind="signatureDate"></span>
+                    </div>
+                  </td></tr>
+
+                  <!-- Row 2: DRC recommendation -->
+                  <tr><td class="r-drc">
+                    <p class="sec-head">[<i>Recommendation by DRC</i>]</p>
+                    <div class="line"><b>Date of DRC meeting:</b> <span class="val" data-bind="drcMeetingDate"></span></div>
+                    <div class="line decision">
+                      <b>Decision of DRC:</b> <i>The research progress is</i>
+                      <b><i><span class="opt" data-opt="satisfactory">satisfactory</span> / <span class="opt" data-opt="not-satisfactory">not-satisfactory</span></i></b>
+                      <i>(if not satisfactory, specific reasons must be furnished separately)</i>
+                    </div>
+                    <div class="members">
+                      <div class="m-row m-head"><span>DRC Member Name</span><span>Signature</span></div>
+                      <div class="m-row"><span>(1)&nbsp; <span class="val" data-bind="drcChair"></span> (HoD - Chairperson)</span><span></span></div>
+                      <div class="m-row"><span>(2)&nbsp; <span class="val blank" data-bind="drcInternal"></span> (Internal Expert - Member)</span><span></span></div>
+                      <div class="m-row"><span>(3)&nbsp; <span class="val blank" data-bind="drcExternal"></span> (External Expert - Member)</span><span></span></div>
+                      <div class="m-row"><span>(4)&nbsp; <span class="val" data-bind="drcSupervisor"></span> (Supervisor - Member)</span><span></span></div>
+                      <div class="m-row" data-cog hidden><span>(5)&nbsp; <span class="val" data-bind="drcCoSupervisor"></span> (Co-Supervisor - Member)</span><span></span></div>
+                    </div>
+                  </td></tr>
+
+                  <!-- Row 3: DRPC -->
+                  <tr><td class="r-drpc">
+                    <p class="sec-head">[<i>Forwarding by the DRPC</i>]</p>
+                    <p class="small center">The research progress assessment report is being forwarded to the Dean (Academics)</p>
+                    <div class="sign-row three"><b>Secretary-DRPC</b><b>Date</b><b>Chairperson-DRPC</b></div>
+                  </td></tr>
+
+                  <!-- Row 4: Verification -->
+                  <tr><td class="r-verify">
+                    <p class="sec-head">[<i>Verification of Records</i>]</p>
+                    <p class="small center">The records were verified and are found to be in order</p>
+                    <div class="sign-row"><b>Supdt. (Academic Section)</b><b>Asst. Registrar (Academic)</b></div>
+                  </td></tr>
+
+                  <!-- Row 5: Dean -->
+                  <tr><td class="r-dean">
+                    <p class="sec-head">[<i>Approved/ Not Approved</i>]</p>
+                    <div class="sign-row end"><b>Dean (Academics)</b></div>
+                  </td></tr>
+
+                  <!-- Row 6: Enclosures -->
+                  <tr><td class="r-encl">
+                    <div class="encl">
+                      <b>Enclosures:</b>
+                      <div>
+                        <div>1) 01 hard copy of the latest research progress report</div>
+                        <div>2) Detailed observations of the DRC in the prescribed format</div>
+                      </div>
+                    </div>
+                  </td></tr>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- ================= PAGE 2 : FORM 6 ================= -->
+          <div class="page-frame">
+            <article class="page" id="page2">
+              <div class="letterhead"><img class="letterhead-img" alt="National Institute of Technology Goa" /></div>
+
+              <div class="page-body">
+                <h2 class="doc-title">6. Detailed Observations of the DRC</h2>
+                <p class="doc-sub"><i>[To be enclosed with DRC Research Progress Assessment Report]</i></p>
+
+                <table class="frame">
+                  <!-- Row 1: Scholar + coursework + publications -->
+                  <tr><td class="r-scholar2">
+                    <p class="sec-head">[<i>To be filled-in by the Ph.D. Scholar</i>]</p>
+                    <div class="line two">
+                      <span><b>Name of the Scholar:</b> <span class="val" data-bind="scholarName"></span></span>
+                      <span><b>Roll No. :</b> <span class="val" data-bind="rollNo"></span></span>
+                    </div>
+                    <div class="line two">
+                      <span><b>Department:</b> <span class="val" data-bind="department"></span></span>
+                      <span><b>Date of Joining:</b> <span class="val" data-bind="dateOfJoining"></span></span>
+                    </div>
+                    <div class="line two">
+                      <span><b>Name of Research Guide(s):</b> <span class="val" data-bind="guideName"></span></span>
+                      <span><b>Category:</b> <span class="val cat" data-bind="category"></span> <b>(FT/PT/SP/SF)</b></span>
+                    </div>
+                    <div class="line">
+                      <span><b>Research Area:</b> <span class="val" data-bind="researchArea"></span></span>
+                    </div>
+
+                    <p class="sec-head mt">[<i>Course Work Details</i>]</p>
+                    <table class="courses">
+                      <colgroup>
+                        <col style="width:8.1%" /><col style="width:15%" /><col style="width:56.5%" /><col style="width:10.7%" /><col style="width:9.7%" />
+                      </colgroup>
+                      <thead>
+                        <tr><th>S. No.</th><th>Course Code</th><th>Course Name</th><th>Credits</th><th>Grade</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>1</td><td data-bind="c1_code"></td><td class="left" data-bind="c1_name"></td><td data-bind="c1_credits"></td><td data-bind="c1_grade"></td></tr>
+                        <tr><td>2</td><td data-bind="c2_code"></td><td class="left" data-bind="c2_name"></td><td data-bind="c2_credits"></td><td data-bind="c2_grade"></td></tr>
+                        <tr><td>3</td><td data-bind="c3_code"></td><td class="left" data-bind="c3_name"></td><td data-bind="c3_credits"></td><td data-bind="c3_grade"></td></tr>
+                        <tr><td>4</td><td data-bind="c4_code"></td><td class="left" data-bind="c4_name"></td><td data-bind="c4_credits"></td><td data-bind="c4_grade"></td></tr>
+                        <tr><td>5</td><td data-bind="c5_code"></td><td class="left" data-bind="c5_name"></td><td data-bind="c5_credits"></td><td data-bind="c5_grade"></td></tr>
+                      </tbody>
+                    </table>
+
+                    <p class="pub-head"><b><i>Publications (if any):</i></b></p>
+                    <div class="pubs">
+                      <div class="line">No. of Conferences: <span class="val" data-bind="pubConferences"></span></div>
+                      <div class="line">No. of Journals (SCI/Non-SCI/SSCI/UGC Care….): <span class="val" data-bind="pubJournals"></span></div>
+                      <div class="line two">
+                        <span>No. of Patents: <span class="val" data-bind="pubPatents"></span></span>
+                        <span>No. of Book Chapter(s): <span class="val" data-bind="pubBookChapters"></span></span>
+                      </div>
+                      <div class="line">No. of Books/Other Achievements: <span class="val" data-bind="pubBooks"></span></div>
+                    </div>
+
+                    <div class="sig-block">
+                      <div class="sig-stack">
+                        <img class="sig-img" data-sig alt="" />
+                        <span class="val" data-bind="signatureDate"></span>
+                      </div>
+                      <b>Signature of the Scholar, with Date</b>
+                    </div>
+                  </td></tr>
+
+                  <!-- Row 2: Observations by DRC -->
+                  <tr><td class="r-obs">
+                    <p class="sec-head">[<i>Observations by DRC</i>]</p>
+                    <div class="line"><b><i>Remarks (if any):</i></b></div>
+                    <div class="remarks val" data-bind="drcRemarks"></div>
+                    <div class="members">
+                      <div class="m-row m-head"><span>DRC Member Name</span><span>Signature</span></div>
+                      <div class="m-row"><span>(1)&nbsp; <span class="val" data-bind="drcChair"></span> (HoD - Chairperson)</span><span></span></div>
+                      <div class="m-row"><span>(2)&nbsp; <span class="val blank" data-bind="drcInternal"></span> (Internal Expert - Member)</span><span></span></div>
+                      <div class="m-row"><span>(3)&nbsp; <span class="val blank" data-bind="drcExternal"></span> (External Expert - Member)</span><span></span></div>
+                      <div class="m-row"><span>(4)&nbsp; <span class="val" data-bind="drcSupervisor"></span> (Supervisor - Member)</span><span></span></div>
+                      <div class="m-row" data-cog hidden><span>(5)&nbsp; <span class="val" data-bind="drcCoSupervisor"></span> (Co-Supervisor - Member)</span><span></span></div>
+                    </div>
+                  </td></tr>
+                </table>
+
+                <p class="note"><b><i>Note</i></b><i>: Additional details (if required) like citation of Papers Published with indexing, Conferences/Workshops attended, Patents published/Granted, Awards and Fellowships received, Books/Book Chapters published, etc., are to be included in a separate sheet.</i></p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Busy overlay while the PDF is generated -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-box"><div class="spinner"></div><p>Generating PDF…</p></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Off-screen, unscaled copy of the pages used for PDF rendering -->
+  <div id="renderStage" aria-hidden="true"></div>
+
+  <script src="js/vendor/html2canvas.min.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+  <script src="js/header-image.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
